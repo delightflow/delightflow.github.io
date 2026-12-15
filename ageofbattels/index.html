@@ -1,0 +1,106 @@
+<!-- 온라인 플레이를 종료하고 실제 게임 장면과 출시 정보를 소개하는 공식 페이지 -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0c1015">
+  <title>Age of Battles | 에이지 오브 배틀즈</title>
+  <meta name="description" content="기사 40명과 징집병 400명, 누가 이길까요? 80개 병종과 직접 만든 유닛으로 전투를 설계하는 딜라이트플로우의 전략 시뮬레이션. 실제 플레이 영상과 출시 정보를 만나보세요.">
+  <link rel="canonical" href="https://delightflow.github.io/ageofbattels/">
+  <meta property="og:title" content="Age of Battles">
+  <meta property="og:description" content="기사 40명 대 징집병 400명. 병력은 그대로 두고 진형만 바꾸면 어떤 결과가 나올까요?">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://delightflow.github.io/ageofbattels/">
+  <meta property="og:image" content="https://delightflow.github.io/ageofbattels/media/cover.jpg">
+  <meta property="og:image:alt" content="파란 기병과 붉은 기병이 맞부딪치는 Age of Battles">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="crest.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <header>
+    <a class="brand" href="#top" aria-label="Age of Battles 처음으로"><img src="crest.svg" width="34" height="40" alt="">Age <i>of</i> Battles</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#scenes">게임 화면</a>
+      <a href="#release">출시 정보</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="media/field-small.webp">
+        <img src="media/field.webp" width="2048" height="1152" alt="" fetchpriority="high">
+      </picture>
+      <div class="intro">
+        <h1 id="title" lang="en"><span>Age <i>of</i></span> <strong>Battles</strong></h1>
+        <p>기사 <b>40</b>명과 징집병 <b>400</b>명.<br>진형을 바꾸면 승패도 바뀔까?</p>
+        <a class="watch" href="media/preview.mp4" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 18 20" width="14" height="16"><path fill="currentColor" d="M2 1 17 10 2 19Z"/></svg>
+          전투 영상 보기 <small>00:28</small>
+        </a>
+      </div>
+      <a class="down" href="#scenes" aria-label="게임 화면으로 내려가기">
+        <svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="m2 6 12 8 12-8M6 14l8 5 8-5"/></svg>
+      </a>
+    </section>
+    <section id="scenes" class="section" aria-labelledby="gallery-heading">
+      <div class="wrap">
+        <p class="kicker" lang="en">Gameplay</p>
+        <h2 id="gallery-heading">전장을 고르고, 내 군대를 만든다.</h2>
+        <div class="gallery">
+          <div class="choices" role="group" aria-label="게임 화면 선택">
+            <button aria-pressed="true" data-shot="bridge" data-alt="강 한가운데 좁은 길에서 마주친 두 군대"><span>01</span>강 건너기</button>
+            <button aria-pressed="false" data-shot="siege" data-alt="성벽 밖에 집결한 파란 군대와 안쪽의 붉은 수비대"><span>02</span>공성전</button>
+            <button aria-pressed="false" data-shot="desert" data-alt="사막에서 보병 대열을 향해 달려가는 전투 코끼리 부대"><span>03</span>코끼리 돌격</button>
+            <button aria-pressed="false" data-shot="workshop" data-alt="병사의 외형과 장비, 능력을 정하는 유닛 제작 화면"><span>04</span>유닛 제작</button>
+            <button aria-pressed="false" data-shot="clash" data-alt="대규모 전투를 확대해 본 두 진영의 보병과 기병"><span>05</span>대규모 전투</button>
+          </div>
+          <figure>
+            <a class="shot" href="media/bridge.webp" aria-haspopup="dialog" aria-label="현재 게임 화면 크게 보기">
+              <img width="1600" height="900" loading="lazy" src="media/bridge.webp" alt="강 한가운데 좁은 길에서 마주친 두 군대">
+              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M18 11h-7v7m11-7h7v7m-18 4v7h7m11-7v7h-7"/></svg>
+            </a>
+            <figcaption aria-live="polite">
+              <span>강을 건너는 길은 한 곳뿐입니다. 입구를 지킬까요, 적이 반쯤 건너왔을 때 양옆에서 덮칠까요?</span>
+              <span hidden>성문이 열릴 때까지 궁수들이 버틸 수 있도록 방패병을 어디에 세울지 정해 보세요.</span>
+              <span hidden>코끼리가 첫 줄을 뚫었습니다. 두 번째 줄을 뒤로 물린 뒤, 같은 병력으로 한 번 더 겨뤄 보세요.</span>
+              <span hidden>도감에는 80개 병종이 있습니다. 제작기에서는 장비와 탈것, 체형과 특성을 직접 조합해 새 병사를 만들고 배치할 수 있습니다.</span>
+              <span hidden>전장을 넓게 보다가 두 진영이 만나는 곳까지 당겨 보세요. 대규모 전투에는 WebGPU가 필요하며 병력 규모는 기기 성능에 따라 달라집니다.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="modes">
+          <article><h3>한정 예산 도전</h3><p>기사 한 명 값을 아끼면 보병을 몇 명 더 놓을 수 있을까요? 여덟 가지 전장에서 정해진 예산으로 상대를 이겨 보세요.</p></article>
+          <article><h3>붉은 군단 연전</h3><p>열두 전선을 차례로 돌파하세요. 적 부대와 예산을 직접 정해 나만의 연전을 만들 수도 있습니다.</p></article>
+          <article><h3>전투 실험실</h3><p>방금 이긴 게 운이었을까요? 두 병종을 여러 번 붙여 보고 승률과 살아남은 병사 수를 비교해 보세요.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="release" class="section" aria-labelledby="release-heading">
+      <div class="wrap">
+        <p class="kicker" lang="en">Platforms</p>
+        <h2 id="release-heading">출시 정보</h2>
+        <dl>
+          <div><dt>Windows <span>Steam · STOVE</span></dt><dd>출시 준비 중</dd></div>
+          <div><dt>Android <span>Google Play</span></dt><dd>국내 비공개 테스트</dd></div>
+        </dl>
+        <p class="notice">웹 플레이는 종료했습니다. 전투 중 유혈과 병사가 쓰러지는 장면, 비명이 나옵니다.</p>
+        <a class="contact" href="mailto:nextipkor@gmail.com?subject=Age%20of%20Battles">게임 문의 <span>nextipkor@gmail.com</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© 주식회사 딜라이트플로우</span><a href="privacy.html">개인정보처리방침</a></div></footer>
+  <dialog aria-labelledby="media-title">
+    <div class="bar"><h2 id="media-title">전투 영상</h2><form method="dialog"><button aria-label="닫기" autofocus>닫기 <span aria-hidden="true">×</span></button></form></div>
+    <video controls playsinline preload="none" src="media/preview.mp4" aria-label="28초 실제 플레이 영상">
+      <track default label="한국어" kind="captions" src="media/preview.vtt" srclang="ko">
+    </video>
+    <img alt="" hidden>
+  </dialog>
+</body>
+</html>

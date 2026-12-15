@@ -1,0 +1,8 @@
+<!-- 두 진영을 나타내는 Age of Battles 방패 문장 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 46">
+  <path fill="#f1cd8b" d="M20 0 39 6v16q-1 14-19 24Q2 36 1 22V6Z"/>
+  <path fill="#17202c" d="M20 2.5 37 8v14q-1 13-17 21Q4 35 3 22V8Z"/>
+  <path fill="#356bb0" d="M20 5 34 10v1L9 31Q6 27 6 22V10Z"/>
+  <path fill="#ae362e" d="M34 14v8q-1 11-14 18-5-3-9-7Z"/>
+  <path fill="#f8ddb0" d="m20 9 1.9 5.9L27 17l-5.1 2.2L20 26l-2-6.8-5-2.2 5-2.1Z"/>
+</svg>
