@@ -105,7 +105,7 @@ def main() -> None:
             browser = p.chromium.launch()
         page = browser.new_page()
         page.goto(url)
-        for f in ["media/delightflow-intro-v2.webm", "media/delightflow-intro-v2.mp4"]:
+        for f in ["media/delightflow-intro-v3.webm", "media/delightflow-intro-v3.mp4"]:
             check(decode_ok(page, url + f), f"{f} 디코드·재생")
         page.close()
         run_view(browser, url, "desktop", {"width": 1440, "height": 900})
