@@ -1,354 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>프로덕트 · Delightflow</title>
-  <meta name="description" content="딜라이트플로우가 만든 12개 프로덕트 — 지식재산을 중심으로, 실행의 전 영역에 AI를 적용합니다." />
-  <meta property="og:title" content="Delightflow · Products" />
-  <meta property="og:description" content="지식재산을 중심으로, 실행의 전 영역에 AI를 적용한 12개 프로덕트." />
-  <link rel="stylesheet" href="/style.css" />
-  <style>
-    .work-hero {
-      background: linear-gradient(135deg, #0d1321 0%, #172554 55%, #1d4ed8 100%);
-      color: var(--white);
-      padding: 88px 0 64px;
-    }
-    .work-hero h1 {
-      margin: 0;
-      font-size: clamp(2rem, 3.8vw, 3.2rem);
-      line-height: 1.12;
-      letter-spacing: -0.035em;
-    }
-    .work-hero p.lead {
-      margin: 20px 0 0;
-      max-width: 720px;
-      color: rgba(255,255,255,0.84);
-      font-size: 1.05rem;
-    }
-    .work-stats {
-      margin-top: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 40px;
-    }
-    .work-stat .num { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; }
-    .work-stat .lbl { font-size: 0.78rem; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
-
-    .work-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-    }
-    a.work-card { text-decoration: none; color: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease; }
-    a.work-card:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08); }
-    .work-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-    }
-    .work-card-tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--brand);
-      text-transform: uppercase;
-    }
-    .work-status {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .status-live { background: #dcfce7; color: #166534; }
-    .status-dev { background: #dbeafe; color: #1e40af; }
-    .status-rnd { background: #fef3c7; color: #92400e; }
-    .status-pre { background: #f1f5f9; color: #475569; }
-
-    .work-card h3 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.2; }
-    .work-card .work-sub { margin: 0; font-weight: 500; color: var(--text-soft); font-size: 0.95rem; }
-    .work-card .work-body { margin: 0; color: var(--text-soft); font-size: 0.95rem; line-height: 1.6; }
-    .work-card .work-link {
-      margin-top: auto;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--brand);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .work-card .work-link::after { content: "↗"; }
-
-    .work-card.featured { min-height: 300px; padding: 32px; }
-    .work-card.featured h3 { font-size: 1.7rem; }
-
-    .work-card.dark {
-      background: linear-gradient(135deg, #0D1321 0%, #0F172A 60%, #1D4ED8 100%);
-      color: var(--white);
-      border-color: transparent;
-    }
-    .work-card.dark .work-card-tag { color: #60A5FA; }
-    .work-card.dark .work-sub,
-    .work-card.dark .work-body { color: rgba(255,255,255,0.82); }
-    .work-card.dark .work-link { color: #93C5FD; }
-
-    @media (max-width: 900px) {
-      .work-hero { padding: 64px 0 48px; }
-      .work-stats { gap: 24px; }
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로덕트 · Delightflow</title>
+<meta name="description" content="딜라이트플로우가 만든 15개 프로덕트 — 지식재산을 중심으로, 실행의 전 영역에 AI를 적용합니다.">
+<meta property="og:title" content="Delightflow · Products"><meta property="og:description" content="지식재산을 중심으로, 실행의 전 영역에 AI를 적용한 15개 프로덕트.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://delightflow.github.io/work/"><meta property="og:image" content="https://delightflow.github.io/media/delightflow-intro-v2-poster.jpg">
+<meta name="theme-color" content="#e8e9ea">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/asta-800-ko.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <div>
-        <div class="brand"><a href="/">Delightflow</a></div>
-        <p class="brand-sub">AI로 지식재산과 비즈니스 실행을 바꾸는 회사</p>
-      </div>
-      <nav class="nav">
-        <a href="/#about">회사소개</a>
-        <a href="/#business">사업영역</a>
-        <a href="/work/">프로덕트</a>
-        <a href="/#contact">문의</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="work-hero">
-      <div class="container">
-        <p class="eyebrow">Products · 12</p>
-        <h1>지식재산을 중심으로,<br/>실행의 전 영역에 AI를 적용합니다.</h1>
-        <p class="lead">
-          핵심 축은 IP·Legal Tech 4개 프로덕트입니다. 그 주변으로 자사 AI 인프라와 B2C 앱,
-          크리에이터 툴, 커뮤니티 플랫폼이 함께 자랍니다.
-        </p>
-        <div class="work-stats">
-          <div class="work-stat"><div class="num">12</div><div class="lbl">Products</div></div>
-          <div class="work-stat"><div class="num">4</div><div class="lbl">IP · Legal Tech</div></div>
-          <div class="work-stat"><div class="num">8</div><div class="lbl">Adjacent</div></div>
-          <div class="work-stat"><div class="num">86%</div><div class="lbl">해커톤 예측 정확도</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <p class="section-kicker">IP · Legal Tech — Core Cluster</p>
-        <h2>지식재산 전 워크플로우를 AI로 수직 통합</h2>
-        <p class="section-lead">검색 → 진단 → 초안 → 출원까지. 변리사 네트워크와 결합된 AI 하이브리드 워크플로우.</p>
-
-        <div class="grid three">
-          <a class="work-card featured dark" href="https://inventips.net/" target="_blank" rel="noopener">
-            <div class="work-card-head">
-              <div class="work-card-tag">AI IP SaaS · Platform</div>
-              <span class="work-status status-live">운영</span>
-            </div>
-            <h3>InventIPS</h3>
-            <p class="work-sub">변리사·발명자를 위한 AI 지식재산 SaaS</p>
-            <p class="work-body">선행기술 검색(FAISS+BM25 하이브리드 RAG), 명세서 자동 초안, OA 대응, 상표 분석을 원스톱으로. KIPRIS/KIPRIS Plus 공식 연동.</p>
-            <span class="work-link">inventips.net</span>
-          </a>
-
-          <a class="work-card featured" href="https://marknser.com/" target="_blank" rel="noopener">
-            <div class="work-card-head">
-              <div class="work-card-tag">AI Trademark · B2C</div>
-              <span class="work-status status-live">운영</span>
-            </div>
-            <h3>Marknser</h3>
-            <p class="work-sub">AI 상표 검색·등록가능성 분석 SaaS</p>
-            <p class="work-body">KIPRIS + USPTO 다중 소스 통합 검색. 유사상표·식별력·저명상표·온라인 신호를 가중 평균한 등록가능성 점수 + 충돌 회피 브랜드명 자동 제안. 자체 특허 기반.</p>
-            <span class="work-link">marknser.com</span>
-          </a>
-
-          <a class="work-card featured" href="https://nextip.ai/" target="_blank" rel="noopener">
-            <div class="work-card-head">
-              <div class="work-card-tag">Patent Filing · Hybrid</div>
-              <span class="work-status status-live">운영</span>
-            </div>
-            <h3>NextIP</h3>
-            <p class="work-sub">변리사 워크플로우 + AI 특허 출원 SaaS</p>
-            <p class="work-body">아이디어에서 3분 내 특허 가능성 분석과 명세서 초안. 변리사 최종 검토로 품질을 보증하는 AI-변리사 하이브리드.</p>
-            <span class="work-link">nextip.ai</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <p class="section-kicker">IP Cluster · Supporting Layer</p>
-        <h2>고객 진입점과 접수 파이프라인</h2>
-        <p class="section-lead">복잡한 백엔드를 전환 최적화된 랜딩·접수 레이어로 분리.</p>
-
-        <div class="grid one">
-          <a class="work-card" href="https://www.patentwith.com/" target="_blank" rel="noopener">
-            <div class="work-card-head">
-              <div class="work-card-tag">IP Marketing · Intake</div>
-              <span class="work-status status-live">운영</span>
-            </div>
-            <h3>PatentWith</h3>
-            <p class="work-sub">특허 서비스 마케팅·접수 플랫폼</p>
-            <p class="work-body">특허 진단·초안·선행기술·경쟁기술·공개 전 조사 서비스의 접수·견적·문의를 담당. IP 클러스터(InventIPS · NextIP · Marknser)의 마케팅 프론트로 기능하며 리드 퀄리피케이션과 고객 전달을 수행.</p>
-            <span class="work-link">patentwith.com</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <p class="section-kicker">Self-Infrastructure</p>
-        <h2>자사 프로덕트의 공통 AI 엔진</h2>
-        <p class="section-lead">6개 자사 사업의 챗봇·에이전트를 한 플랫폼 위에서 운영.</p>
-
-        <div class="grid one">
-          <div class="work-card">
-            <div class="work-card-head">
-              <div class="work-card-tag">AI Agent Platform</div>
-              <span class="work-status status-live">운영</span>
-            </div>
-            <h3>OpenBoss</h3>
-            <p class="work-sub">멀티 채널 · 멀티 LLM · 멀티 테넌트 AI 에이전트 플랫폼</p>
-            <p class="work-body">하나의 에이전트를 WhatsApp · Telegram · Slack · Discord · Signal · iMessage · Web 7개 채널에 동시 운영. 자사 Marknser · NextIP · Peergent · Addhead · TradeWiser · Simfit 6개 사업에 이미 공통 적용.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <p class="section-kicker">Consumer Apps</p>
-        <h2>생활 밀착 AI B2C 프로덕트</h2>
-        <p class="section-lead">헬스케어 · 피트니스 · 금융 의사결정 영역에 AI를 적용.</p>
-
-        <div class="grid three">
-          <a class="work-card" href="https://addhead.my" target="_blank" rel="noopener">
-            <div class="work-card-head">
-              <div class="work-card-tag">Digital Health</div>
-              <span class="work-status status-live">운영</span>
-            </div>
-            <h3>Addhead</h3>
-            <p class="work-sub">성인 ADHD 주의력 평가 + AI 리포트</p>
-            <p class="work-body">임상 검증 CAT 6종 기반 인지 테스트. 웹 + Android/iOS + 한/영/스 3개 언어. Polar + RevenueCat 이중 결제.</p>
-            <span class="work-link">addhead.my</span>
-          </a>
-
-          <div class="work-card">
-            <div class="work-card-head">
-              <div class="work-card-tag">Audio AI · Fitness</div>
-              <span class="work-status status-dev">개발</span>
-            </div>
-            <h3>Simfit</h3>
-            <p class="work-sub">AI 오디오 코칭 피트니스 앱</p>
-            <p class="work-body">TTS 실시간 음성 가이드로 세트·반복·달리기를 코칭. 170개 운동 데이터셋, Expo 기반 크로스 플랫폼. 특허 설계 문서 보유.</p>
-          </div>
-
-          <a class="work-card" href="https://tradewiser-c412c.web.app/" target="_blank" rel="noopener">
-            <div class="work-card-head">
-              <div class="work-card-tag">Fintech · Behavioral</div>
-              <span class="work-status status-pre">pre-monetization</span>
-            </div>
-            <h3>TradeWiser</h3>
-            <p class="work-sub">AI 투자 습관 코치</p>
-            <p class="work-body">TradingView 스크리너와 개인 의사결정 기록을 결합해 감정적 매매 패턴을 탐지. 단순 포트폴리오 추적이 아닌 행동경제학 기반 코칭 포지션.</p>
-            <span class="work-link">tradewiser-c412c.web.app</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <p class="section-kicker">DevTool · Creator</p>
-        <h2>AI 네이티브 개발·크리에이터 툴</h2>
-        <p class="section-lead">바이브코딩 시대의 빈 공간을 메꾸는 도구.</p>
-
-        <div class="grid two">
-          <a class="work-card" href="https://aftervibe.web.app" target="_blank" rel="noopener">
-            <div class="work-card-head">
-              <div class="work-card-tag">DevTool SaaS · GEO</div>
-              <span class="work-status status-live">운영</span>
-            </div>
-            <h3>Aftervibe</h3>
-            <p class="work-sub">바이브코딩 사후진단 SaaS</p>
-            <p class="work-body">AI로 빌드 후 막히는 5가지 벽(SEO · GEO · Compliance · IP · Design)을 자동 진단·수정. ChatGPT + Gemini 병렬 인용 분석, GitHub PR 자동 수정, Playwright 동적 감사.</p>
-            <span class="work-link">aftervibe.web.app</span>
-          </a>
-
-          <div class="work-card">
-            <div class="work-card-head">
-              <div class="work-card-tag">Creator Tool</div>
-              <span class="work-status status-rnd">R&amp;D</span>
-            </div>
-            <h3>CapcutAI</h3>
-            <p class="work-sub">자연어 영상 편집 자동화</p>
-            <p class="work-body">CapCut 프로젝트 파일을 자연어 명령으로 생성·수정하는 capcutlib. 기존 오픈소스(pyCapCut · CapGenie) 대비 자연어 네이티브. Claude Code 스킬 패키징 완료.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <p class="section-kicker">Community · Platform</p>
-        <h2>사람들이 모이는 AI 레이어</h2>
-        <p class="section-lead">피어 매칭 · 예측 마켓 같은 커뮤니티형 AI 서비스.</p>
-
-        <div class="grid two">
-          <a class="work-card" href="https://peergroup-ivory.vercel.app/" target="_blank" rel="noopener">
-            <div class="work-card-head">
-              <div class="work-card-tag">AI Community</div>
-              <span class="work-status status-dev">개발</span>
-            </div>
-            <h3>Peergent</h3>
-            <p class="work-sub">AI 피어그룹 매칭 플랫폼</p>
-            <p class="work-body">학습·창업·전문가 커뮤니티에서 비슷한 단계·관심사를 가진 피어를 AI가 매칭. 에이전트 기반 그룹 모더레이션. 특허 설계 문서 보유.</p>
-            <span class="work-link">peergroup-ivory.vercel.app</span>
-          </a>
-
-          <a class="work-card" href="https://hackathon-hub-ai.web.app/" target="_blank" rel="noopener">
-            <div class="work-card-head">
-              <div class="work-card-tag">AI Prediction</div>
-              <span class="work-status status-live">운영</span>
-            </div>
-            <h3>HackathonHub</h3>
-            <p class="work-sub">AI 해커톤 우승자 예측 플랫폼</p>
-            <p class="work-body">참가팀 아이디어를 독창성·실현가능성·시장성·팀 역량 4축으로 점수화. 역대 예측 정확도 86%. 해커톤 자체 주관(상금 ₩10M) 사례 보유.</p>
-            <span class="work-link">hackathon-hub-ai.web.app</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact-section">
-      <div class="container contact-box">
-        <div>
-          <p class="section-kicker">Contact</p>
-          <h2>협업하고 싶으신가요?</h2>
-          <p>제품 협업, 사업 제휴, 서비스 문의가 있다면 아래 이메일로 연락해주세요.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="button primary" href="mailto:contact@patentwith.com">contact@patentwith.com</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 Delightflow. All rights reserved.</p>
-      <p>AI for IP, legal, and business execution.</p>
-    </div>
-  </footer>
-
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/" lang="en">Delightflow</a>
+<nav aria-label="주 메뉴"><a href="/#products">서비스</a><a href="/work/" aria-current="page">프로덕트</a><a href="/#business">비전</a><a href="/#proof">근거</a><a href="/#about">회사소개</a><a href="/#contact">문의</a></nav>
+</div></header>
+<main id="main">
+<section class="whead"><div class="wrap"><h1>지금까지 만든<br>프로덕트 15개입니다</h1><div><p>지식재산이 중심이고, 그 주변으로 일을 돕는 도구, 생활 앱, 선물과 게임이 있습니다. 선의 모양이 지금 상태입니다.</p><ul class="legend"><li><span class="rail s-on" aria-hidden="true"></span>운영하거나 공개함</li><li><span class="rail s-dev" aria-hidden="true"></span>준비하거나 개발함</li><li><span class="rail s-end" aria-hidden="true"></span>종료함</li></ul></div></div>
+<ul class="yard"><li><a href="#marknser"><span class="rail mk s-on" aria-hidden="true"></span><span>마크앤서</span></a></li><li><a href="#inventips"><span class="rail iv s-on" aria-hidden="true"></span><span>인벤팁스</span></a></li><li><a href="#patentwith"><span class="rail pw s-on" aria-hidden="true"></span><span>패튼위드</span></a></li><li><a href="#ip-launch-review"><span class="rail il s-free" aria-hidden="true"></span><span><span lang="en">IP Launch Review</span></span></a></li><li><a href="#nextip"><span class="rail nx s-end" aria-hidden="true"></span><span>넥스트IP</span></a></li><li><a href="#openboss"><span class="rail ob s-on" aria-hidden="true"></span><span><span lang="en">OpenBoss</span></span></a></li><li><a href="#agentsync"><span class="rail as s-test" aria-hidden="true"></span><span>에이전트싱크</span></a></li><li><a href="#aftervibe"><span class="rail av s-on" aria-hidden="true"></span><span><span lang="en">Aftervibe</span></span></a></li><li><a href="#capcutai"><span class="rail cc s-lab" aria-hidden="true"></span><span><span lang="en">CapcutAI</span></span></a></li><li><a href="#addhead"><span class="rail ad s-on" aria-hidden="true"></span><span><span lang="en">Addhead</span></span></a></li><li><a href="#tradewiser"><span class="rail tw s-open" aria-hidden="true"></span><span><span lang="en">TradeWiser</span></span></a></li><li><a href="#song"><span class="rail sg s-on" aria-hidden="true"></span><span>한곡편지</span></a></li><li><a href="#battles"><span class="rail bt s-soon" aria-hidden="true"></span><span><span lang="en">Age of Battles</span></span></a></li><li><a href="#peergent"><span class="rail pg s-dev" aria-hidden="true"></span><span><span lang="en">Peergent</span></span></a></li><li><a href="#hackathonhub"><span class="rail hh s-on" aria-hidden="true"></span><span><span lang="en">HackathonHub</span></span></a></li></ul></section>
+<section class="group wrap" aria-labelledby="g0"><header><h2 id="g0">지식재산</h2><p>찾고 쓰는 일은 AI가, 판단과 서명은 변리사가 합니다.</p></header><div><article class="item" id="marknser"><span class="rail mk s-on" aria-hidden="true"></span>
+<div class="copy"><h3>마크앤서 <span class="en" lang="en">Marknser</span></h3><p class="kind">AI 상표 검색·출원<em>운영</em></p><p class="d">특허청과 미국 특허상표청 자료를 함께 찾습니다. 비슷한 상표, 식별력, 유명 상표, 온라인에서 쓰이는 정도를 합쳐 점수를 내고, 부딪히면 다른 이름을 제안합니다.</p><p class="tech"><b>기술</b>KIPRIS와 USPTO 통합 검색, 자체 특허 기반</p><a class="go" href="https://marknser.com/" target="_blank" rel="noopener">marknser.com<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/marknser.webp" width="1600" height="1000" alt="마크앤서 첫 화면" loading="lazy"></figure></article>
+<article class="item" id="inventips"><span class="rail iv s-on" aria-hidden="true"></span>
+<div class="copy"><h3>인벤팁스 <span class="en" lang="en">InventIPS</span></h3><p class="kind">AI 특허 업무 플랫폼<em>운영</em></p><p class="d">변리사와 발명자가 쓰는 지식재산 업무 도구입니다. 선행기술 검색, 명세서 초안, 거절이유 대응, 상표 분석을 한곳에서 합니다.</p><p class="tech"><b>기술</b>KIPRIS·KIPRIS Plus 공식 연동, FAISS와 BM25를 섞은 검색(RAG)</p><a class="go" href="https://inventips.net/" target="_blank" rel="noopener">inventips.net<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/inventips.webp" width="1600" height="1000" alt="인벤팁스 첫 화면" loading="lazy"></figure></article>
+<article class="item" id="patentwith"><span class="rail pw s-on" aria-hidden="true"></span>
+<div class="copy"><h3>패튼위드 <span class="en" lang="en">PatentWith</span></h3><p class="kind">특허법률사무소<em>운영</em></p><p class="d">특허 진단, 초안, 선행기술과 경쟁기술 조사, 공개 전 조사의 접수와 견적, 문의를 받습니다.</p><a class="go" href="https://www.patentwith.com/" target="_blank" rel="noopener">patentwith.com<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/patentwith.webp" width="1600" height="1000" alt="패튼위드 첫 화면" loading="lazy"></figure></article>
+<article class="item bare" id="ip-launch-review"><span class="rail il s-free" aria-hidden="true"></span>
+<div class="copy"><h3><span lang="en">IP Launch Review</span></h3><p class="kind">공개 전 지식재산 점검<em>무료 공개</em></p><p class="d">해커톤, 데모데이, 투자 미팅으로 프로젝트를 공개하기 전에 돌려 봅니다. 특허가 될 만한 부분, 상표 위험, 발명신고서 초안, 7일 동안 할 일을 정리해 줍니다.</p><p class="tech"><b>기술</b>Claude Code, Cursor, Codex에 설치하거나 프롬프트만 복사해 사용</p><a class="go" href="https://github.com/delightflow/ip-launch-review-claude" target="_blank" rel="noopener">깃허브에서 보기<span class="sr"> (새 창)</span></a></div>
+</article>
+<article class="item bare" id="nextip"><span class="rail nx s-end" aria-hidden="true"></span>
+<div class="copy"><h3>넥스트IP <span class="en" lang="en">NextIP</span></h3><p class="kind">발명 특허 AI 에이전트<em>종료</em></p><p class="d">아이디어로 특허 가능성을 분석하고 명세서 초안을 만들던 서비스입니다. 지금은 종료했고, 맡기신 출원 업무는 패튼위드 특허법률사무소가 이어서 담당합니다.</p><a class="go" href="https://nextip.ai/" target="_blank" rel="noopener">nextip.ai 종료 안내<span class="sr"> (새 창)</span></a></div>
+</article></div></section>
+<section class="group wrap" aria-labelledby="g1"><header><h2 id="g1">일을 돕는 도구</h2><p>맡기고, 옮겨 적고, 점검하는 일을 줄입니다.</p></header><div><article class="item" id="openboss"><span class="rail ob s-on" aria-hidden="true"></span>
+<div class="copy"><h3><span lang="en">OpenBoss</span></h3><p class="kind">AI 에이전트 플랫폼<em>운영</em></p><p class="d">AI가 오늘 할 일과 위험을 먼저 제안하면 사람은 승인하거나 거절합니다. 에이전트 하나를 WhatsApp, Telegram, Slack, Discord, Signal, iMessage, 웹까지 일곱 곳에서 동시에 운영합니다.</p><p class="tech"><b>기술</b>여러 채널, 여러 AI 모델, 여러 고객사를 한 구조로 운영. Marknser, Peergent, Addhead, TradeWiser 등이 함께 사용</p><a class="go" href="https://openboss-os.vercel.app/" target="_blank" rel="noopener">openboss-os.vercel.app<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/openboss.webp" width="1600" height="1000" alt="OpenBoss 첫 화면" loading="lazy"></figure></article>
+<article class="item" id="agentsync"><span class="rail as s-test" aria-hidden="true"></span>
+<div class="copy"><h3>에이전트싱크 <span class="en" lang="en">AgentSync</span></h3><p class="kind">통화 녹음 자동 백업·전사<em>테스터 모집 중</em></p><p class="d">갤럭시 녹음 폴더를 한 번 연결하면 새 녹음이 내 Google Drive에 자동으로 백업되고, 연결한 Windows PC가 글로 옮깁니다. 현직 변리사가 통화에서 약속한 일을 글로 찾으려고 만들었습니다.</p><p class="tech"><b>기술</b>Android 13 이상, Windows 연동</p><a class="go" href="https://delightflow.github.io/recording-sync/" target="_blank" rel="noopener">에이전트싱크 소개 보기<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/agentsync.webp" width="1600" height="1000" alt="에이전트싱크 첫 화면" loading="lazy"></figure></article>
+<article class="item" id="aftervibe"><span class="rail av s-on" aria-hidden="true"></span>
+<div class="copy"><h3><span lang="en">Aftervibe</span></h3><p class="kind">바이브코딩 사후 진단<em>운영</em></p><p class="d">AI로 만든 웹사이트 주소를 넣으면 검색 노출, AI 인용, 법적 준수, 상표, 디자인 다섯 가지를 진단하고 고칩니다.</p><p class="tech"><b>기술</b>ChatGPT와 Gemini 인용 분석, GitHub PR 자동 수정, Playwright 점검</p><a class="go" href="https://aftervibe.web.app" target="_blank" rel="noopener">aftervibe.web.app<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/aftervibe.webp" width="1600" height="1000" alt="Aftervibe 첫 화면" loading="lazy"></figure></article>
+<article class="item bare" id="capcutai"><span class="rail cc s-lab" aria-hidden="true"></span>
+<div class="copy"><h3><span lang="en">CapcutAI</span></h3><p class="kind">말로 하는 영상 편집<em>연구 중</em></p><p class="d">말로 지시하면 CapCut 프로젝트 파일을 만들고 고칩니다.</p><p class="tech"><b>기술</b>자체 라이브러리 capcutlib, Claude Code 스킬로 묶음</p><p class="none">공개된 화면이 아직 없습니다</p></div>
+</article></div></section>
+<section class="group wrap" aria-labelledby="g2"><header><h2 id="g2">생활</h2><p>집중력과 투자 습관을 다룹니다.</p></header><div><article class="item" id="addhead"><span class="rail ad s-on" aria-hidden="true"></span>
+<div class="copy"><h3><span lang="en">Addhead</span></h3><p class="kind">성인 주의력·작업기억 검사<em>운영</em></p><p class="d">여섯 가지 검사를 약 18분 동안 하고 결과 리포트를 바로 받습니다. 웹과 앱에서 한국어, 영어, 스페인어로 쓸 수 있습니다.</p><p class="tech"><b>기술</b>웹·Android·iOS, Polar와 RevenueCat 결제</p><a class="go" href="https://addhead.my" target="_blank" rel="noopener">addhead.my<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/addhead.webp" width="1600" height="1000" alt="Addhead 첫 화면" loading="lazy"></figure></article>
+<article class="item" id="tradewiser"><span class="rail tw s-open" aria-hidden="true"></span>
+<div class="copy"><h3><span lang="en">TradeWiser</span></h3><p class="kind">AI 투자 습관 코치<em>공개, 유료화 전</em></p><p class="d">거래 전에 이유와 감정을 기록하면, 감정적으로 사고파는 습관을 찾아 보여 줍니다. 행동경제학을 바탕으로 한 습관 코칭입니다.</p><p class="tech"><b>기술</b>TradingView 스크리너와 개인 의사결정 기록 결합</p><a class="go" href="https://tradewiser-c412c.web.app/" target="_blank" rel="noopener">tradewiser-c412c.web.app<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/tradewiser.webp" width="1600" height="1000" alt="TradeWiser 첫 화면" loading="lazy"></figure></article></div></section>
+<section class="group wrap" aria-labelledby="g3"><header><h2 id="g3">선물과 놀이</h2><p>마음을 전하거나, 전장을 구경합니다.</p></header><div><article class="item" id="song"><span class="rail sg s-on" aria-hidden="true"></span>
+<div class="copy"><h3>한곡편지</h3><p class="kind">AI로 만드는 노래 선물<em>운영</em></p><p class="d">이름과 둘만 아는 이야기를 적으면 노래와 축하영상으로 만들어 드립니다. 1분을 무료로 들어 보고, 마음에 들 때만 결제합니다.</p><a class="go" href="https://song.addhead.my/" target="_blank" rel="noopener">song.addhead.my<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/song.webp" width="1600" height="1000" alt="한곡편지 첫 화면" loading="lazy"></figure></article>
+<article class="item" id="battles"><span class="rail bt s-soon" aria-hidden="true"></span>
+<div class="copy"><h3><span lang="en">Age of Battles</span></h3><p class="kind">전투 시뮬레이션 게임<em>출시 준비 중</em></p><p class="d">지형을 그리고 군대를 배치하면 병사들이 알아서 싸웁니다. PC판은 Steam과 STOVE 출시를 준비하고 있고, 안드로이드판은 비공개 테스트 참여자를 받고 있습니다.</p><a class="go" href="https://delightflow.github.io/ageofbattels/" target="_blank" rel="noopener">게임 소개 보기<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/battles.webp" width="1600" height="1000" alt="Age of Battles 첫 화면" loading="lazy"></figure></article></div></section>
+<section class="group wrap" aria-labelledby="g4"><header><h2 id="g4">분석과 예측</h2><p>비교하고 점수를 매기는 일을 맡깁니다.</p></header><div><article class="item" id="peergent"><span class="rail pg s-dev" aria-hidden="true"></span>
+<div class="copy"><h3><span lang="en">Peergent</span></h3><p class="kind">AI 유사기업 선정<em>개발 중</em></p><p class="d">기업가치를 평가할 때 견줄 비교대상회사를 공시 자료에서 골라 주고, 고른 이유를 문서로 남깁니다.</p><p class="tech"><b>기술</b>금융감독원 DART 공시 연동, 특허 설계 문서 보유</p><a class="go" href="https://peergroup-ivory.vercel.app/" target="_blank" rel="noopener">peergroup-ivory.vercel.app<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/peergent.webp" width="1600" height="1000" alt="Peergent 첫 화면" loading="lazy"></figure></article>
+<article class="item" id="hackathonhub"><span class="rail hh s-on" aria-hidden="true"></span>
+<div class="copy"><h3><span lang="en">HackathonHub</span></h3><p class="kind">AI 해커톤 우승 예측<em>운영</em></p><p class="d">참가팀 아이디어를 독창성, 실현 가능성, 시장성, 팀 역량으로 나눠 점수를 매깁니다. 상금 1,000만 원 규모의 해커톤을 직접 열기도 했습니다.</p><a class="go" href="https://hackathon-hub-ai.web.app/" target="_blank" rel="noopener">hackathon-hub-ai.web.app<span class="sr"> (새 창)</span></a></div>
+<figure><img src="/img/hackathonhub.webp" width="1600" height="1000" alt="HackathonHub 첫 화면" loading="lazy"></figure></article></div></section>
+<section class="next2 wrap" id="next" aria-labelledby="next-t"><header><h2 id="next-t">준비하거나<br>시험하고 있습니다</h2><p>14가지입니다. 이름은 나중에 알려 드리고, 지금은 무엇인지만 적었습니다.</p></header>
+<div><div><h3>일</h3><ul><li>영업할 기업을 추천하고 편지 초안을 쓰는 서비스</li><li>통화가 끝난 뒤 할 일을 챙기는 영업 비서</li><li>여러 AI 에이전트가 업무를 이어받는 도구</li><li>주문과 입금을 맞춰 보는 수납 관리 도구</li><li>기업 컨설턴트가 함께 일하는 협업 공간</li></ul></div><div><h3>비서와 음성</h3><ul><li>중장년을 위한 AI 대화 친구</li><li>말로 스마트폰을 조작하는 앱</li><li>전화로 일을 맡기는 AI 비서</li><li>꼭 필요할 때만 연락하는 AI 비서</li></ul></div><div><h3>생활과 그 밖</h3><ul><li>집에서 하는 8주 맨몸 운동 앱</li><li>아이 옹알이는 동요로, 낙서는 그림으로 바꾸는 놀이</li><li>접는 스마트폰을 위한 한글 키보드</li><li>저장한 이유까지 기억하는 링크 보관함</li><li>공직자 이력을 공식 자료와 대조하는 서비스</li></ul></div></div></section>
+<section class="contact" id="contact" aria-labelledby="contact-t"><div class="tri" aria-hidden="true"><i class="mk"></i><i class="iv"></i><i class="pw"></i></div><div class="wrap">
+<div><h2 id="contact-t">협업하고 싶으신가요?</h2><p>제품 협업, 사업 제휴, 서비스 문의가 있다면 아래 이메일로 연락해 주세요.</p></div>
+<div class="reach"><a href="mailto:contact@patentwith.com">contact@patentwith.com</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>© 2026 Delightflow. All rights reserved.</p><p lang="en">AI for IP, legal, and business execution.</p></div></footer>
 </body>
 </html>
