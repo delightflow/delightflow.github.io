@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- 딜라이트플로우 소개 영상 v3 프레임 소스. render(t)가 t초의 화면을 그린다. 홈의 노선도를 카메라가 따라간다. 미리보기는 ?t=12 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>딜라이트플로우 소개 영상</title>
+<style>
+@font-face{font-family:Asta;font-weight:400;src:url(../../fonts/asta-400-ko.woff2) format("woff2");unicode-range:U+1100-11FF,U+3000-318F,U+AC00-D7A3}
+@font-face{font-family:Asta;font-weight:400;src:url(../../fonts/asta-400-la.woff2) format("woff2");unicode-range:U+0000-10FF,U+2000-2FFF}
+@font-face{font-family:Asta;font-weight:800;src:url(../../fonts/asta-800-ko.woff2) format("woff2");unicode-range:U+1100-11FF,U+3000-318F,U+AC00-D7A3}
+@font-face{font-family:Asta;font-weight:800;src:url(../../fonts/asta-800-la.woff2) format("woff2");unicode-range:U+0000-10FF,U+2000-2FFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#e8e9ea}
+body{font:400 26px/1.35 Asta,sans-serif;color:#121212;word-break:keep-all;letter-spacing:-.02em}
+.mk{--c:#1fa99b;--on:#121212}.iv{--c:#ffc400;--on:#121212}.pw{--c:#0020bc;--on:#fff}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden}
+#world{position:absolute;inset:0;width:0;will-change:transform}
+#world>svg{position:absolute;left:0;top:0;overflow:visible}
+path{fill:none;stroke-width:34}
+b,h1,h2{font-weight:800}
+.abs{position:absolute;white-space:nowrap}
+.logo{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+h1{font-size:100px;line-height:1.1;letter-spacing:-.05em}
+.big{font-size:240px;font-weight:800;line-height:1;letter-spacing:-.07em}
+.cap{font-size:58px;line-height:1.25;letter-spacing:-.035em}
+.on{font-weight:800;font-size:24px;line-height:34px;color:var(--on)}
+.stop{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;border:9px solid #121212}
+.what{position:absolute;font-size:25px;line-height:1;white-space:nowrap}
+.train{position:absolute;width:38px;height:12px;margin:-6px 0 0 -19px;border-radius:6px;background:#fff}
+.hub{position:absolute;background:#fff;border:15px solid #121212}
+.band{position:absolute;left:0;width:1280px;overflow:hidden;background:var(--c);color:var(--on)}
+.in{position:absolute;left:0;width:1280px;height:720px}
+.who{font-size:30px}
+.name{font-size:122px;font-weight:800;line-height:1;letter-spacing:-.06em}
+.kind{font-size:32px;font-weight:800}
+.d{font-size:28px;line-height:1.45;white-space:normal;width:440px}
+.shot{position:absolute;left:560px;top:148px;width:680px;height:425px}
+.reach{font-size:34px;font-weight:800}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="world"><svg width="1" height="1"></svg></div>
+<section class="band mk" data-y="470"><div class="in"><p class="abs who" style="left:80px;top:128px">브랜드 이름을 정했다면</p><p class="abs name" style="left:74px;top:178px">마크앤서</p><p class="abs kind" style="left:80px;top:336px">AI 상표 검색·출원</p><p class="abs d" style="left:80px;top:386px">비슷한 상표를 찾아<br>등록 가능성을 무료로 분석합니다.</p><p class="abs kind" style="left:80px;top:560px">marknser.com</p><img class="shot" src="../../img/marknser.webp" alt=""></div></section>
+<section class="band iv" data-y="550"><div class="in"><p class="abs who" style="left:80px;top:128px">변리사이거나 특허팀이라면</p><p class="abs name" style="left:74px;top:178px">인벤팁스</p><p class="abs kind" style="left:80px;top:336px">AI 특허 업무 플랫폼</p><p class="abs d" style="left:80px;top:386px">일은 AI 에이전트가 처리하고<br>변리사가 검토하고 서명합니다.</p><p class="abs kind" style="left:80px;top:560px">inventips.net</p><img class="shot" src="../../img/inventips.webp" alt=""></div></section>
+<section class="band pw" data-y="630"><div class="in"><p class="abs who" style="left:80px;top:128px">발명을 맡기고 싶다면</p><p class="abs name" style="left:74px;top:178px">패튼위드</p><p class="abs kind" style="left:80px;top:336px">특허법률사무소</p><p class="abs d" style="left:80px;top:386px">변리사가 직접 1:1로 응대하고<br>정액제로 견적을 냅니다.</p><p class="abs kind" style="left:80px;top:560px">patentwith.com</p><img class="shot" src="../../img/patentwith.webp" alt=""></div></section>
+</div>
+<script>
+const DURATION = 30, W = 1280
+const L = [{ c: "mk", ko: "마크앤서", y: 470, m: 514 }, { c: "iv", ko: "인벤팁스", y: 550, m: 550 }, { c: "pw", ko: "패튼위드", y: 630, m: 586 }]
+const HUB = 5600, END = 7600
+// 역 셋. x는 지도 위의 자리, at은 카메라가 닿는 시각
+const S = [
+  { t: "검색", d: ["비슷한 상표와", "앞선 기술을 찾습니다"], x: 1800, at: 5.3, what: ["비슷한 상표 검색", "선행조사", "선행기술 조사"] },
+  { t: "진단", d: ["등록 가능성을", "따집니다"], x: 2900, at: 8, what: ["등록 가능성 분석", "구성 대비", "특허 진단"] },
+  { t: "초안", d: ["명세서와 도면을", "씁니다"], x: 4000, at: 10.7, what: ["", "명세서·도면", "명세서 초안"] }]
+const world = document.querySelector("#world"), svg = world.querySelector("svg"), bands = [...document.querySelectorAll(".band")]
+const add = (html) => { world.insertAdjacentHTML("beforeend", html); return world.lastElementChild }
+const cl = (v) => Math.min(1, Math.max(0, v)), pr = (t, a, b) => cl((t - a) / (b - a)), out = (x) => 1 - (1 - x) ** 4, io = (x) => x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2, mix = (a, b, k) => a + (b - a) * k
+
+for (const l of L) {
+  const j = (x, a, b) => `C${x + 90} ${a} ${x + 90} ${b} ${x + 180} ${b}`
+  svg.insertAdjacentHTML("beforeend", `<path stroke="${{ mk: "#1fa99b", iv: "#ffc400", pw: "#0020bc" }[l.c]}" d="M-60 ${l.y}H${HUB - 420}${j(HUB - 420, l.y, l.m)}H${HUB + 560}${j(HUB + 560, l.m, l.y)}H${END + 1500}"/>`)
+  l.p = svg.lastElementChild; l.len = l.p.getTotalLength(); l.train = add('<i class="train"></i>')
+  for (const x of [80, END + 80]) (x === 80 ? (l.first = []) : (l.last = [])).push(add(`<b class="abs on ${l.c}" style="left:${x}px;top:${l.y - 17}px">${l.ko}</b>`))
+}
+// 첫 장면과 끝 장면
+const title = [add('<p class="abs logo" style="left:80px;top:72px">Delightflow</p>'), add('<h1 class="abs" style="left:74px;top:152px">특허와 상표를 다루는</h1>'), add('<h1 class="abs" style="left:74px;top:262px">AI 서비스를 만듭니다</h1>')]
+const fin = [add(`<p class="abs" style="left:${END + 70}px;top:92px;font-size:150px;font-weight:800;letter-spacing:-.06em;line-height:1">Delightflow</p>`), add(`<p class="abs cap" style="left:${END + 80}px;top:268px;font-size:38px">어디서 시작하든 판단과 서명은 변리사가 합니다</p>`), add(`<p class="abs reach" style="left:${END + 80}px;top:360px">delightflow.github.io</p>`), add(`<p class="abs reach" style="left:${END + 520}px;top:360px">contact@patentwith.com</p>`)]
+for (const s of S) {
+  s.big = add(`<p class="abs big" style="left:${s.x - 16}px;top:104px">${s.t}</p>`)
+  s.cap = s.d.map((x, i) => add(`<p class="abs cap" style="left:${s.x + 530}px;top:${176 + i * 74}px">${x}</p>`))
+  s.dots = L.map((l, i) => s.what[i] && [add(`<i class="stop" style="left:${s.x + 20}px;top:${l.y}px"></i>`), add(`<p class="what" style="left:${s.x + 54}px;top:${l.y + 27}px">${s.what[i]}</p>`), add(`<b class="abs on ${l.c}" style="left:${s.x + 930}px;top:${l.y - 17}px">${l.ko}</b>`)]).filter(Boolean)
+}
+const hubT = [add(`<h2 class="abs" style="left:${HUB - 560}px;top:84px;font-size:116px;letter-spacing:-.05em;line-height:1.1">판단과 서명은</h2>`), add(`<h2 class="abs" style="left:${HUB - 560}px;top:212px;font-size:116px;letter-spacing:-.05em;line-height:1.1">변리사가 합니다</h2>`)]
+const hubs = [[HUB, 92, 216, 15, "변리사 확인"], [HUB + 330, 66, 168, 11, "출원"]].map(([x, w, h, b, t]) => [add(`<i class="hub" style="left:${x - w / 2}px;top:${550 - h / 2}px;width:${w}px;height:${h}px;border-width:${b}px;border-radius:${w}px"></i>`), add(`<b class="abs" style="left:${x - 100}px;top:${550 + h / 2 + 10}px;width:200px;text-align:center;line-height:1.2">${t}</b>`)])
+
+// 카메라: [시각, 도착할 x] 사이를 부드럽게 옮긴다
+const CAM = [[3.9, 5.3, S[0].x - 80], [6.9, 8, S[1].x - 80], [9.6, 10.7, S[2].x - 80], [12.3, 13.6, HUB - 640]]
+const cam = (t) => t > 24 ? END : CAM.reduce((x, [a, b, to]) => mix(x, to, io(pr(t, a, b))), 0)
+const rise = (e, k, d = 40) => { e.style.opacity = k; e.style.transform = `translateY(${d * (1 - k)}px)` }
+const BAND = [17.1, 19.8, 22.5], OFF = 25.4
+
+window.render = (t) => {
+  const c = cam(t)
+  world.style.transform = `translateX(${-c}px)`
+  L.forEach((l, i) => {
+    // 선은 처음에 왼쪽에서 달려 들어온 뒤 늘 화면 끝까지 이어진다
+    const k = out(pr(t, .15 + i * .18, 1.7 + i * .18)), head = t < 3.9 ? k * (W + 160) : l.len
+    l.p.style.strokeDasharray = `${head} ${l.len}`
+    l.first.forEach((e) => rise(e, pr(t, .7 + i * .18, 1 + i * .18), 0)); l.last.forEach((e) => rise(e, pr(t, OFF + .5, OFF + .8), 0))
+    // 흰 열차가 다음 역까지 앞장선다
+    const to = [[2.2, 5.5, S[0].x + 20], [6.7, 8.2, S[1].x + 20], [9.4, 10.9, S[2].x + 20], [12.1, 14, HUB], [15.2, 16.4, HUB + 330], [16.4, 17.4, HUB + 900]].reduce((x, [a, b, x2]) => mix(x, x2, io(pr(t, a + i * .1, b + i * .1))), 420)
+    const x = t > 24 ? END + 300 + (t - OFF) * 150 + i * 90 : to, p = l.p.getPointAtLength(x + 60)
+    l.train.style.left = (t > 24 ? x : p.x) + "px"; l.train.style.top = (t > 24 ? l.y : p.y) + "px"; l.train.style.opacity = pr(t, 1.6 + i * .18, 1.9 + i * .18)
+  })
+  rise(title[0], out(pr(t, .1, .7)), 0); rise(title[1], out(pr(t, .5, 1.3))); rise(title[2], out(pr(t, .7, 1.5)))
+  for (const s of S) {
+    rise(s.big, out(pr(t, s.at - .75, s.at)), 60); s.cap.forEach((e, i) => rise(e, out(pr(t, s.at - .4 + i * .12, s.at + .25 + i * .12)), 24))
+    s.dots.forEach(([dot, what, name], i) => { const k = out(pr(t, s.at - .1 + i * .13, s.at + .3 + i * .13)); dot.style.transform = `scale(${k})`; rise(what, k, 0); rise(name, 1, 0) })
+  }
+  hubT.forEach((e, i) => rise(e, out(pr(t, 13 + i * .3, 13.8 + i * .3))))
+  hubs.forEach(([h, n], i) => { const k = out(pr(t, 13.5 + i * 1.6, 14.1 + i * 1.6)); h.style.transform = `scaleY(${k})`; h.style.opacity = k > 0 ? 1 : 0; rise(n, out(pr(t, 13.8 + i * 1.6, 14.3 + i * 1.6)), 0) })
+  // 선이 화면을 가득 채우며 서비스가 된다. 마지막 띠는 다시 선으로 줄어든다
+  bands.forEach((b, i) => {
+    const y = +b.dataset.y, on = BAND[i], x = i ? out(pr(t, on, on + .45)) : 1, g = io(pr(t, on + (i ? .3 : 0), on + (i ? 1 : .8))) - (i === 2 ? io(pr(t, OFF, OFF + .8)) : 0)
+    const gone = i < 2 ? t > BAND[i + 1] + 1.1 : t > OFF + .8
+    b.style.display = t < on || gone ? "none" : "block"
+    const top = mix(y - 17, 0, g), h = mix(34, 720, g); b.style.top = top + "px"; b.style.height = h + "px"; b.style.width = W * x + "px"
+    b.firstElementChild.style.top = -top + "px"
+    const [who, name, kind, d, url, shot] = b.firstElementChild.children; [who, name, kind, d, url].forEach((e, j) => rise(e, out(pr(t, on + .55 + j * .07, on + 1.15 + j * .07)), 30))
+    const k = out(pr(t, on + .5, on + 1.4)); shot.style.transform = `translateX(${240 * (1 - k)}px)`; shot.style.opacity = pr(t, on + .5, on + .8)
+  })
+  fin.forEach((e, i) => rise(e, out(pr(t, OFF + .45 + i * .16, OFF + 1.15 + i * .16)), 30))
+}
+window.DURATION = DURATION
+window.ready = Promise.all([...[400, 800].flatMap((w) => ["가", "A"].map((x) => document.fonts.load(`${w} 40px Asta`, x))), ...[...document.images].map((i) => i.decode())])
+const q = new URLSearchParams(location.search)
+if (q.has("t")) render(+q.get("t")); else if (q.has("capture")) render(0); else { const s = performance.now(); (function f(n) { render(((n - s) / 1000) % DURATION); requestAnimationFrame(f) })(s) }
+</script>
+</body>
+</html>
